@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+    <footer th:fragment="footer" class="bg-primary dark:bg-surface-container-highest text-on-primary dark:text-primary-fixed w-full mt-stack-xl border-t border-outline-variant dark:border-outline">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-stack-xl max-w-container-max mx-auto">
+            <div class="flex flex-col gap-stack-md">
+                <span class="text-headline-sm font-headline-sm font-bold text-on-primary dark:text-inverse-on-surface">
+                    LaptopSpace
+                </span>
+                <p class="font-body-sm text-body-sm text-on-primary-container opacity-80">
+                    Chuyên cung cấp các dòng laptop chính hãng, uy tín và chất lượng tại Việt Nam.
+                </p>
+            </div>
+            <div class="flex flex-col gap-stack-sm">
+                <h4 class="font-label-lg text-label-lg font-bold mb-2">Hỗ Trợ Khách Hàng</h4>
+                <a class="font-body-sm text-body-sm text-on-primary-container hover:underline hover:text-on-primary transition-all duration-300 ease-in-out" href="#">Chính sách bảo hành</a>
+                <a class="font-body-sm text-body-sm text-on-primary-container hover:underline hover:text-on-primary transition-all duration-300 ease-in-out" href="#">Hướng dẫn thanh toán</a>
+            </div>
+            <div class="flex flex-col gap-stack-sm">
+                <h4 class="font-label-lg text-label-lg font-bold mb-2">Về LaptopSpace</h4>
+                <a class="font-body-sm text-body-sm text-on-primary-container hover:underline hover:text-on-primary transition-all duration-300 ease-in-out" href="#">Hệ thống cửa hàng</a>
+                <a class="font-body-sm text-body-sm text-on-primary-container hover:underline hover:text-on-primary transition-all duration-300 ease-in-out" href="#">Tuyển dụng</a>
+            </div>
+            <div class="flex flex-col gap-stack-sm">
+                <h4 class="font-label-lg text-label-lg font-bold mb-2">Liên Hệ</h4>
+                <a class="font-body-sm text-body-sm text-on-primary-container hover:underline hover:text-on-primary transition-all duration-300 ease-in-out flex items-center gap-2" href="#">
+                    <span class="material-symbols-outlined text-[18px]">call</span>
+                    Tổng đài hỗ trợ: 1800 xxxx
+                </a>
+                <div class="flex gap-4 mt-2">
+                    <div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">FB</div>
+                    <div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">YT</div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-on-primary/20 py-stack-md text-center">
+            <p class="font-body-sm text-body-sm text-on-primary-container opacity-60">
+                © 2026 LaptopSpace Vietnam. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

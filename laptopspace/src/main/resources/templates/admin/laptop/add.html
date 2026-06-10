@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm mới Sản phẩm - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8 text-gray-800">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Thêm Sản Phẩm Mới</h2>
+            <p class="text-gray-500 text-sm mt-1">Nhập đầy đủ thông số kỹ thuật cho laptop.</p>
+        </div>
+
+		<form th:action="@{/admin/laptops/add}" th:object="${laptop}" method="POST" enctype="multipart/form-data" class="space-y-6">
+		            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 border border-gray-200 rounded-lg bg-gray-50">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tên Laptop <span class="text-red-500">*</span></label>
+                    <input type="text" th:field="*{name}" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Danh mục <span class="text-red-500">*</span></label>
+                    <select th:field="*{category.id}" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500 bg-white">
+                        <option value="">-- Chọn danh mục --</option>
+                        <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2 space-y-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ảnh sản phẩm <span class="text-red-500">*</span></label>
+                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50 space-y-4">
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-blue-700 mb-1">Cách 1: Tải ảnh từ máy tính (Nên dùng)</label>
+                            <input type="hidden" th:field="*{imageUrl}" /> 
+                            <input type="file" name="imageFile" accept="image/png, image/jpeg, image/webp" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500 bg-white">
+                        </div>
+
+                        <p class="text-center text-gray-500 font-bold">-- HOẶC --</p>
+
+                        <div>
+                            <label class="block text-sm font-medium text-green-700 mb-1">Cách 2: Nhập đường dẫn ảnh (URL)</label>
+                            <input type="text" name="imageUrlText" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-green-500" placeholder="https://...">
+                        </div>
+                        <p class="text-gray-500 text-xs italic">Hệ thống sẽ ưu tiên 'Cách 1' nếu có tệp được tải lên.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Giá bán (VNĐ) <span class="text-red-500">*</span></label>
+                    <input type="number" th:field="*{price}" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Số lượng trong kho <span class="text-red-500">*</span></label>
+                    <input type="number" th:field="*{stockQuantity}" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">Thông số kỹ thuật</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 border border-gray-200 rounded-lg bg-gray-50">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">CPU</label>
+                    <input type="text" th:field="*{cpu}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">RAM</label>
+                    <input type="text" th:field="*{ram}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ổ cứng (Storage)</label>
+                    <input type="text" th:field="*{storage}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Card đồ họa (VGA)</label>
+                    <input type="text" th:field="*{vga}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Màn hình</label>
+                    <input type="text" th:field="*{screen}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Hệ điều hành</label>
+                    <input type="text" th:field="*{operatingSystem}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Webcam</label>
+                    <input type="text" th:field="*{webcam}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Trọng lượng (VD: ~1.7 kg)</label>
+                    <input type="text" th:field="*{weight}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Pin (VD: 4-Cell, 57Wh)</label>
+                    <input type="text" th:field="*{battery}" class="w-full px-4 py-2 border border-gray-300 rounded">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Cổng kết nối</label>
+                    <textarea th:field="*{ports}" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500" placeholder="Mỗi cổng 1 dòng..."></textarea>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">Mô tả và Đặc điểm nổi bật</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 border border-gray-200 rounded-lg bg-gray-50">
+                
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Đặc điểm nổi bật (Văn bản dài, hỗ trợ HTML)</label>
+                    <textarea th:field="*{keyFeatures}" rows="6" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500" placeholder="VD: Hiệu năng đỉnh cao..., Màn hình rực rỡ..."></textarea>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Mô tả ngắn gọn (Xuất hiện ở trang chủ)</label>
+                    <textarea th:field="*{description}" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-blue-500"></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 mt-6 border-t pt-4">
+                <a href="/admin/laptops" class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">Hủy bỏ</a>
+                <button type="submit" class="px-6 py-2 bg-blue-600 text-white font-medium rounded hover:bg-blue-700 shadow-md">Lưu Sản Phẩm</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

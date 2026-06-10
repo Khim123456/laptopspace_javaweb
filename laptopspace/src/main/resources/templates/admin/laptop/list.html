@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Sản phẩm - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8 text-gray-800">
+    <div class="max-w-6xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Danh sách Sản phẩm</h2>
+            <a href="/admin/laptops/add" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                + Thêm Laptop
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-max">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-3 border-b">ID</th>
+                        <th class="p-3 border-b">Hình ảnh</th>
+                        <th class="p-3 border-b">Tên Sản phẩm</th>
+                        <th class="p-3 border-b">Danh mục</th>
+                        <th class="p-3 border-b">Giá bán</th>
+                        <th class="p-3 border-b">Tồn kho</th>
+                        <th class="p-3 border-b">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="laptop : ${laptops}" class="border-b hover:bg-gray-50">
+                        <td class="p-3" th:text="${laptop.id}">1</td>
+                        <td class="p-3">
+                            <img th:src="${laptop.imageUrl}" alt="img" class="w-16 h-16 object-contain bg-white border rounded p-1">
+                        </td>
+                        <td class="p-3 font-medium" th:text="${laptop.name}">Tên Laptop</td>
+                        
+                        <td class="p-3 text-sm text-gray-600" th:text="${laptop.category.name}">Tên DM</td>
+                        
+                        <td class="p-3 text-red-600 font-semibold" th:text="${#numbers.formatInteger(laptop.price, 3, 'POINT')} + ' ₫'">0 ₫</td>
+                        <td class="p-3" th:text="${laptop.stockQuantity}">0</td>
+                        
+                        <td class="p-3 flex gap-3 mt-4">
+                            <a th:href="@{/admin/laptops/edit/{id}(id=${laptop.id})}" class="text-yellow-600 hover:underline font-medium">Sửa</a>
+                            <a th:href="@{/admin/laptops/delete/{id}(id=${laptop.id})}" class="text-red-600 hover:underline font-medium">Xóa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>
